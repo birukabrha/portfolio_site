@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Biruk Abrha logo">
+  <title>Biruk Abrha — BA monogram</title>
+  <defs>
+    <linearGradient id="ba-grad" x1="56" y1="114" x2="456" y2="398" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C8F65A"/>
+      <stop offset="0.5" stop-color="#3DD9F5"/>
+      <stop offset="1" stop-color="#8B6CFF"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#ba-grad)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M135 250 A57 57 0 0 0 135 136 H78 V376 H290 L362 136 L434 376 M78 250 H145 A63 63 0 0 1 145 376"/>
+  </g>
+  <circle cx="362" cy="302" r="17" fill="#C8F65A"/>
+</svg>
