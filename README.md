@@ -27,7 +27,7 @@ Everything you need to edit is in **`lib/data/portfolio_data.dart`**. Search it 
 | What | Where |
 | --- | --- |
 | Intro, email, GitHub, LinkedIn | `PortfolioData.profile` |
-| Lost & Found Play Store URL | `lostAndFound.playStoreUrl` |
+| Found This Play Store URL | `foundThis.playStoreUrl` |
 | Screen recordings | `media:` on any project, e.g. `ProjectMedia.video('assets/media/demo.mp4')` or a `https://` URL |
 | GitHub projects | the `projects` list (title, status, platforms, features, notes, `githubUrl`) |
 

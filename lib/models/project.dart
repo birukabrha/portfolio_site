@@ -96,6 +96,7 @@ class Project {
     this.githubUrl,
     this.playStoreUrl,
     this.year,
+    this.logoAsset,
   });
 
   /// URL-safe id, used in routes: `/project/<id>`.
@@ -114,6 +115,9 @@ class Project {
   final String? githubUrl;
   final String? playStoreUrl;
   final String? year;
+
+  /// Optional app icon (bundled asset) shown instead of [icon] on mock screens.
+  final String? logoAsset;
 
   bool get isLive => status == ProjectStatus.live;
 

@@ -29,7 +29,7 @@ void main() {
 
       await tester.pumpWidget(const PortfolioApp());
       await settle(tester, 20);
-      expect(find.text('Lost & Found', skipOffstage: false), findsWidgets);
+      expect(find.text('Found This', skipOffstage: false), findsWidgets);
 
       final c = PortfolioController.to;
       for (final s in Section.values) {

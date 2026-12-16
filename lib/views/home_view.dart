@@ -5,6 +5,7 @@ import '../controllers/motion_controller.dart';
 import '../controllers/portfolio_controller.dart';
 import '../models/section.dart';
 import '../widgets/ambient_background.dart';
+import '../widgets/phone_flight.dart';
 import 'sections/about_section.dart';
 import 'sections/contact_section.dart';
 import 'sections/featured_app_section.dart';
@@ -14,7 +15,8 @@ import 'shell/mobile_drawer.dart';
 import 'shell/nav_bar.dart';
 
 /// Single-page portfolio. Layer order (back → front):
-/// ambient parallax background → scrolling sections → nav bar →
+/// ambient parallax background → scrolling sections → flying phone →
+/// nav bar →
 /// scroll progress → mobile drawer.
 class HomeView extends GetView<PortfolioController> {
   const HomeView({super.key});
@@ -46,6 +48,15 @@ class HomeView extends GetView<PortfolioController> {
                     _section(Section.about, const AboutSection()),
                     _section(Section.contact, const ContactSection()),
                   ],
+                ),
+              ),
+              // The featured app's phone, flown from the hero to the
+              // featured section as the page scrolls.
+              Positioned.fill(
+                child: Obx(
+                  () => PhoneFlight.enabledFor(context)
+                      ? const PhoneFlight()
+                      : const SizedBox.shrink(),
                 ),
               ),
               const Positioned(top: 0, left: 0, right: 0, child: NavBar()),

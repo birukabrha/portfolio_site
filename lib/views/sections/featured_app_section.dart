@@ -9,11 +9,12 @@ import '../../utils/links.dart';
 import '../../utils/responsive.dart';
 import '../../widgets/common.dart';
 import '../../widgets/hover.dart';
-import '../../widgets/media_slot.dart';
+import '../../widgets/phone_flight.dart';
 import '../../widgets/phone_frame.dart';
 import '../../widgets/reveal.dart';
+import '../../widgets/showcase_screen.dart';
 
-/// Flagship: the Lost & Found app that's live on Google Play.
+/// Flagship: Found This, the app that's live on Google Play.
 ///
 /// An auto-advancing "feature tour" drives the phone screen; clicking a
 /// stage pins it (state lives in [PortfolioController.showcaseStage]).
@@ -26,16 +27,27 @@ class FeaturedAppSection extends GetView<PortfolioController> {
     final desktop = context.isDesktopLayout;
     final mobile = context.isMobileLayout;
 
-    final device = Reveal(
-      id: 'featured-device',
-      scaleFrom: 0.92,
-      duration: const Duration(milliseconds: 1000),
-      offset: const Offset(0, 60),
-      child: _ShowcaseDevice(
-        project: app,
-        framed: !mobile,
-        width: desktop ? 320 : 280,
-      ),
+    final deviceWidth = desktop ? 320.0 : 280.0;
+    // With the phone flight on, the phone flies in from the hero (drawn by
+    // PhoneFlight) and this is only its landing slot.
+    final device = Obx(
+      () => PhoneFlight.enabledFor(context)
+          ? SizedBox(
+              key: controller.featuredPhoneKey,
+              width: deviceWidth,
+              height: deviceWidth / PhoneFrame.aspect,
+            )
+          : Reveal(
+              id: 'featured-device',
+              scaleFrom: 0.92,
+              duration: const Duration(milliseconds: 1000),
+              offset: const Offset(0, 60),
+              child: _ShowcaseDevice(
+                project: app,
+                framed: !mobile,
+                width: deviceWidth,
+              ),
+            ),
     );
 
     final details = _FeaturedDetails(project: app);
@@ -45,6 +57,14 @@ class FeaturedAppSection extends GetView<PortfolioController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Open stage where the flying phone holds center before landing.
+          Obx(
+            () => SizedBox(
+              height: PhoneFlight.enabledFor(context)
+                  ? MediaQuery.sizeOf(context).height * 0.45
+                  : 0,
+            ),
+          ),
           SectionHeader(
             id: 'featured',
             index: '01',
@@ -75,7 +95,7 @@ class FeaturedAppSection extends GetView<PortfolioController> {
   }
 }
 
-class _ShowcaseDevice extends GetView<PortfolioController> {
+class _ShowcaseDevice extends StatelessWidget {
   const _ShowcaseDevice({
     required this.project,
     required this.framed,
@@ -88,42 +108,7 @@ class _ShowcaseDevice extends GetView<PortfolioController> {
 
   @override
   Widget build(BuildContext context) {
-    final motion = MotionController.to;
-
-    // Real recording wins; otherwise a mock screen that follows the tour.
-    final Widget screen = project.media.hasMedia
-        ? MediaSlot(
-            media: project.media,
-            accent: project.accent,
-            icon: project.icon,
-            title: project.title,
-          )
-        : Obx(() {
-            final stage = controller.showcaseStage.value;
-            final feature = project.features[stage % project.features.length];
-            return AnimatedSwitcher(
-              duration: motion.dur(550),
-              switchInCurve: Curves.easeOutCubic,
-              switchOutCurve: Curves.easeInCubic,
-              transitionBuilder: (child, anim) => FadeTransition(
-                opacity: anim,
-                child: SlideTransition(
-                  position: Tween(
-                    begin: const Offset(0.15, 0),
-                    end: Offset.zero,
-                  ).animate(anim),
-                  child: child,
-                ),
-              ),
-              child: MockScreen(
-                key: ValueKey(stage),
-                accent: project.accent,
-                icon: feature.icon,
-                title: feature.title,
-                subtitle: 'Add your screen recording in portfolio_data.dart',
-              ),
-            );
-          });
+    final Widget screen = ShowcaseScreen(project: project);
 
     if (framed) {
       return PhoneFrame(width: width, glowColor: project.accent, child: screen);

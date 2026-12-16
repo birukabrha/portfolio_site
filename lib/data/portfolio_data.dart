@@ -9,7 +9,7 @@ import '../models/project.dart';
 ///
 ///  Search for `TODO` to find the placeholders you need to replace:
 ///   • your name, intro, email, links
-///   • the real Play Store URL of the Lost & Found app
+///   • the real Play Store URL of Found This
 ///   • GitHub repository URLs
 ///   • screen-recording URLs or asset paths (see [ProjectMedia])
 /// ─────────────────────────────────────────────────────────────────────────
@@ -27,7 +27,7 @@ abstract final class PortfolioData {
         'I care about the details that make an app feel trustworthy: instant '
         'feedback, motion that explains what just happened, offline-tolerant '
         'data flows and state that never surprises you. My flagship project, '
-        'a Lost & Found app, is live on Google Play — the rest of my '
+        'Found This, is live on Google Play — the rest of my '
         'experiments live on GitHub, where I prototype ideas around real-time '
         'sync, custom rendering and developer tooling.',
     location: 'Addis Ababa, Ethiopia',
@@ -90,9 +90,9 @@ abstract final class PortfolioData {
   );
 
   /// ── Flagship live app ──────────────────────────────────────────────────
-  static const lostAndFound = Project(
-    id: 'lost-and-found',
-    title: 'Lost & Found',
+  static const foundThis = Project(
+    id: 'found-this',
+    title: 'Found This',
     tagline: 'Reunite people with their things — fast.',
     summary:
         'A community app for reporting lost items, posting found ones and '
@@ -111,13 +111,14 @@ abstract final class PortfolioData {
       'Cloud Storage',
     ],
     icon: Icons.travel_explore_rounded,
+    logoAsset: 'assets/apps/found_this_logo.png',
     accent: AppColors.accent,
     playStoreUrl:
         'https://play.google.com/store/apps/details?id=com.biruk.foundthis&hl=en',
     githubUrl: null, // TODO: add if the repo is public
     // TODO: point to your screen recording, e.g.
-    //   ProjectMedia.video('assets/media/lost_found_demo.mp4')
-    //   ProjectMedia.video('https://your-cdn.com/lost_found_demo.mp4')
+    //   ProjectMedia.video('assets/media/found_this_demo.mp4')
+    //   ProjectMedia.video('https://your-cdn.com/found_this_demo.mp4')
     media: ProjectMedia.none(),
     features: [
       ProjectFeature(
@@ -182,7 +183,7 @@ abstract final class PortfolioData {
 
   /// ── All projects (featured app included, so the "Live" filter isn't empty)
   static const projects = <Project>[
-    lostAndFound,
+    foundThis,
     Project(
       id: 'pulse-chat',
       title: 'Pulse Chat',

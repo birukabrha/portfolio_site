@@ -20,7 +20,7 @@ class PortfolioController extends GetxController {
 
   // ── Content ────────────────────────────────────────────────────────────
   Profile get profile => PortfolioData.profile;
-  Project get featured => PortfolioData.lostAndFound;
+  Project get featured => PortfolioData.foundThis;
   List<Project> get allProjects => PortfolioData.projects;
 
   // ── Scroll & sections ──────────────────────────────────────────────────
@@ -30,6 +30,11 @@ class PortfolioController extends GetxController {
   };
 
   final activeSection = Section.home.obs;
+
+  /// Empty slots the flying featured-app phone travels between
+  /// (see `PhoneFlight`).
+  final heroPhoneKey = GlobalKey(debugLabel: 'hero-phone');
+  final featuredPhoneKey = GlobalKey(debugLabel: 'featured-phone');
 
   /// True once the page has scrolled past the top — nav bar gets a backdrop.
   final isScrolled = false.obs;

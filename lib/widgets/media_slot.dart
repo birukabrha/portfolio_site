@@ -19,6 +19,7 @@ class MediaSlot extends StatelessWidget {
     required this.icon,
     required this.title,
     this.subtitle,
+    this.logoAsset,
     this.preview = false,
     this.fit = BoxFit.cover,
   });
@@ -28,6 +29,7 @@ class MediaSlot extends StatelessWidget {
   final IconData icon;
   final String title;
   final String? subtitle;
+  final String? logoAsset;
   final bool preview;
   final BoxFit fit;
 
@@ -37,6 +39,7 @@ class MediaSlot extends StatelessWidget {
       accent: accent,
       icon: icon,
       title: title,
+      logoAsset: logoAsset,
       subtitle: subtitle ?? (preview ? null : 'Screen recording goes here'),
     );
 
@@ -125,12 +128,16 @@ class MockScreen extends StatelessWidget {
     required this.icon,
     required this.title,
     this.subtitle,
+    this.logoAsset,
   });
 
   final Color accent;
   final IconData icon;
   final String title;
   final String? subtitle;
+
+  /// App icon shown in the header instead of [icon] when provided.
+  final String? logoAsset;
 
   @override
   Widget build(BuildContext context) {
@@ -166,15 +173,27 @@ class MockScreen extends StatelessWidget {
                         children: [
                           Row(
                             children: [
-                              Container(
-                                width: 30 * s,
-                                height: 30 * s,
-                                decoration: BoxDecoration(
-                                  color: accent.withValues(alpha: 0.18),
-                                  borderRadius: BorderRadius.circular(9 * s),
+                              if (logoAsset != null)
+                                Image.asset(
+                                  logoAsset!,
+                                  width: 30 * s,
+                                  height: 30 * s,
+                                  filterQuality: FilterQuality.medium,
+                                )
+                              else
+                                Container(
+                                  width: 30 * s,
+                                  height: 30 * s,
+                                  decoration: BoxDecoration(
+                                    color: accent.withValues(alpha: 0.18),
+                                    borderRadius: BorderRadius.circular(9 * s),
+                                  ),
+                                  child: Icon(
+                                    icon,
+                                    size: 17 * s,
+                                    color: accent,
+                                  ),
                                 ),
-                                child: Icon(icon, size: 17 * s, color: accent),
-                              ),
                               SizedBox(width: 10 * s),
                               Expanded(
                                 child: Text(

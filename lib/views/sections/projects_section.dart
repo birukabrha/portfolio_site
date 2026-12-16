@@ -396,6 +396,7 @@ class _CardMedia extends StatelessWidget {
                     accent: project.accent,
                     icon: project.icon,
                     title: project.title,
+                    logoAsset: project.logoAsset,
                     preview: true,
                   ),
                 ),

@@ -62,9 +62,10 @@ flutter:
   uses-material-design: true
 
   # Screen recordings / screenshots referenced from lib/data/portfolio_data.dart
-  # (e.g. ProjectMedia.video('assets/media/lost_found_demo.mp4')).
+  # (e.g. ProjectMedia.video('assets/media/found_this_demo.mp4')).
   assets:
     - assets/media/
+    - assets/apps/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

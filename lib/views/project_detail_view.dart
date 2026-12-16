@@ -123,8 +123,13 @@ class ProjectDetailView extends GetView<PortfolioController> {
     );
   }
 
-  Widget _media(Project p) =>
-      MediaSlot(media: p.media, accent: p.accent, icon: p.icon, title: p.title);
+  Widget _media(Project p) => MediaSlot(
+    media: p.media,
+    accent: p.accent,
+    icon: p.icon,
+    title: p.title,
+    logoAsset: p.logoAsset,
+  );
 }
 
 class _DetailBody extends StatelessWidget {

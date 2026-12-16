@@ -10,9 +10,10 @@ import '../../models/section.dart';
 import '../../utils/links.dart';
 import '../../utils/responsive.dart';
 import '../../widgets/common.dart';
-import '../../widgets/media_slot.dart';
+import '../../widgets/phone_flight.dart';
 import '../../widgets/phone_frame.dart';
 import '../../widgets/reveal.dart';
+import '../../widgets/showcase_screen.dart';
 
 /// Opening section with choreographed entrance: badge → headline words →
 /// intro → CTAs → stats, while the device composition floats in.
@@ -262,6 +263,10 @@ class _StatTile extends StatelessWidget {
 
 /// Floating device + orbiting chips. Depth comes from each layer drifting
 /// on the ambient ticker with a different phase and amplitude.
+///
+/// While the phone flight is on, the phone itself is drawn by `PhoneFlight`
+/// and this only reserves its slot; the halo and chips fade out as the
+/// phone lifts off.
 class _HeroVisual extends GetView<PortfolioController> {
   const _HeroVisual({required this.phoneWidth});
 
@@ -295,11 +300,8 @@ class _HeroVisual extends GetView<PortfolioController> {
     final phone = RepaintBoundary(
       child: PhoneFrame(
         width: phoneWidth,
-        child: MockScreen(
-          accent: featured.accent,
-          icon: featured.icon,
-          title: featured.title,
-        ),
+        glowColor: featured.accent,
+        child: AppSplashScreen(project: featured),
       ),
     );
     const chips = [
@@ -326,57 +328,88 @@ class _HeroVisual extends GetView<PortfolioController> {
       ),
     ];
 
-    return EnterOnMount(
-      delay: const Duration(milliseconds: 450),
-      duration: const Duration(milliseconds: 1200),
-      scaleFrom: 0.88,
-      offset: const Offset(40, 20),
-      child: SizedBox(
-        width: boxWidth,
-        height: phoneHeight + 60,
-        child: AnimatedBuilder(
-          animation: motion.ambient,
-          builder: (context, _) {
-            final t = motion.ambient.value * 2 * math.pi;
-            double float(double phase, double amp) => math.sin(t + phase) * amp;
+    return Obx(() {
+      final flying = PhoneFlight.enabledFor(context);
+      final scroll = controller.scrollController;
 
-            return Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                Transform.rotate(angle: t, child: halo),
-                Transform.translate(
-                  offset: Offset(0, float(0, 10)),
-                  child: Transform(
-                    alignment: Alignment.center,
-                    transform: Matrix4.identity()
-                      ..setEntry(3, 2, 0.001)
-                      ..rotateY(-0.18 + float(1, 0.04))
-                      ..rotateX(0.06),
-                    child: phone,
+      final composition = EnterOnMount(
+        delay: const Duration(milliseconds: 450),
+        duration: const Duration(milliseconds: 1200),
+        scaleFrom: 0.88,
+        offset: const Offset(40, 20),
+        child: SizedBox(
+          width: boxWidth,
+          height: phoneHeight + 60,
+          child: AnimatedBuilder(
+            animation: flying
+                ? Listenable.merge([motion.ambient, scroll])
+                : motion.ambient,
+            builder: (context, _) {
+              final t = motion.ambient.value * 2 * math.pi;
+              double float(double phase, double amp) =>
+                  math.sin(t + phase) * amp;
+
+              final stack = Stack(
+                clipBehavior: Clip.none,
+                alignment: Alignment.center,
+                children: [
+                  Transform.rotate(angle: t, child: halo),
+                  if (!flying)
+                    Transform.translate(
+                      offset: Offset(0, float(0, 10)),
+                      child: Transform(
+                        alignment: Alignment.center,
+                        transform: Matrix4.identity()
+                          ..setEntry(3, 2, 0.001)
+                          ..rotateY(-0.18 + float(1, 0.04))
+                          ..rotateX(0.06),
+                        child: phone,
+                      ),
+                    ),
+                  Positioned(
+                    left: 0,
+                    top: phoneHeight * 0.18 + float(2, 14),
+                    child: chips[0],
                   ),
-                ),
-                Positioned(
-                  left: 0,
-                  top: phoneHeight * 0.18 + float(2, 14),
-                  child: chips[0],
-                ),
-                Positioned(
-                  right: 0,
-                  top: phoneHeight * 0.42 + float(3.5, 12),
-                  child: chips[1],
-                ),
-                Positioned(
-                  left: phoneWidth * 0.12,
-                  bottom: phoneHeight * 0.06 + float(5, 10),
-                  child: chips[2],
-                ),
-              ],
-            );
-          },
+                  Positioned(
+                    right: 0,
+                    top: phoneHeight * 0.42 + float(3.5, 12),
+                    child: chips[1],
+                  ),
+                  Positioned(
+                    left: phoneWidth * 0.12,
+                    bottom: phoneHeight * 0.06 + float(5, 10),
+                    child: chips[2],
+                  ),
+                ],
+              );
+              if (!flying ||
+                  !scroll.hasClients ||
+                  !scroll.position.hasViewportDimension) {
+                return stack;
+              }
+
+              final vh = scroll.position.viewportDimension;
+              final fade = (1 - scroll.offset / (vh * 0.3)).clamp(0.0, 1.0);
+              return Opacity(opacity: fade, child: stack);
+            },
+          ),
         ),
-      ),
-    );
+      );
+
+      if (!flying) return composition;
+      return Stack(
+        alignment: Alignment.center,
+        children: [
+          composition,
+          SizedBox(
+            key: controller.heroPhoneKey,
+            width: phoneWidth,
+            height: phoneHeight,
+          ),
+        ],
+      );
+    });
   }
 }
 
