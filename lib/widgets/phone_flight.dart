@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import '../controllers/motion_controller.dart';
 import '../controllers/portfolio_controller.dart';
 import '../utils/responsive.dart';
+import 'hero_chips.dart';
 import 'phone_frame.dart';
 import 'reveal.dart';
 import 'showcase_screen.dart';
@@ -254,6 +255,7 @@ class _PhoneFlightState extends State<PhoneFlight> {
       clipBehavior: Clip.none,
       delegate: _FlightDelegate(
         pose: _pose,
+        chipsOrigin: () => _slot(_c.heroChipsKey)?.topLeft,
         repaint: Listenable.merge([
           _c.scrollController,
           _motion.ambient,
@@ -263,23 +265,39 @@ class _PhoneFlightState extends State<PhoneFlight> {
       children: [
         IgnorePointer(child: glow),
         phone,
+        IgnorePointer(
+          child: HeroChips(
+            phoneWidth: context.isDesktopLayout
+                ? HeroChips.desktopPhoneWidth
+                : HeroChips.tabletPhoneWidth,
+            scroll: _c.scrollController,
+          ),
+        ),
       ],
     );
   }
 }
 
 class _FlightDelegate extends FlowDelegate {
-  _FlightDelegate({required this.pose, required super.repaint});
+  _FlightDelegate({
+    required this.pose,
+    required this.chipsOrigin,
+    required super.repaint,
+  });
 
   final _Pose? Function(Size) pose;
+  final Offset? Function() chipsOrigin;
 
   @override
   BoxConstraints getConstraintsForChild(int i, BoxConstraints constraints) =>
-      i == 0
-      ? BoxConstraints.tight(const Size.square(PhoneFlight.glowSize))
-      : BoxConstraints.tight(
+      switch (i) {
+        0 => BoxConstraints.tight(const Size.square(PhoneFlight.glowSize)),
+        1 => BoxConstraints.tight(
           const Size(PhoneFlight.baseWidth, PhoneFlight.baseHeight),
-        );
+        ),
+        // Hero chips size themselves.
+        _ => const BoxConstraints(),
+      };
 
   @override
   void paintChildren(FlowPaintingContext context) {
@@ -317,6 +335,15 @@ class _FlightDelegate extends FlowDelegate {
           1,
         ),
     );
+
+    // Hero chips last, so they always sit above the phone.
+    final origin = chipsOrigin();
+    if (origin != null) {
+      context.paintChild(
+        2,
+        transform: Matrix4.translationValues(origin.dx, origin.dy, 0),
+      );
+    }
   }
 
   @override

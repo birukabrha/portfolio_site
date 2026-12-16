@@ -69,8 +69,7 @@ abstract final class PortfolioData {
         title: 'Backend & Real-time',
         icon: Icons.bolt_rounded,
         items: [
-          'Firebase (Auth, Firestore, FCM)',
-          'Supabase',
+          'Supabase (Auth, Storage)',
           'WebSockets',
           'REST / GraphQL',
           'Offline-first sync',
@@ -93,7 +92,7 @@ abstract final class PortfolioData {
   static const foundThis = Project(
     id: 'found-this',
     title: 'Found This',
-    tagline: 'Reunite people with their things — fast.',
+    tagline: 'Lost it? Find it here!',
     summary:
         'A community app for reporting lost items, posting found ones and '
         'coordinating the hand-off through real-time in-app chat. Smart '
@@ -102,14 +101,7 @@ abstract final class PortfolioData {
     status: ProjectStatus.live,
     year: '2025',
     platforms: ['Android', 'iOS-ready'],
-    techStack: [
-      'Flutter',
-      'GetX',
-      'Firebase Auth',
-      'Cloud Firestore',
-      'FCM',
-      'Cloud Storage',
-    ],
+    techStack: ['Flutter', 'GetX', 'Supabase Auth', 'Supabase Storage'],
     icon: Icons.travel_explore_rounded,
     logoAsset: 'assets/apps/found_this_logo.png',
     accent: AppColors.accent,
@@ -131,7 +123,7 @@ abstract final class PortfolioData {
       ProjectFeature(
         title: 'Browse & smart match',
         description:
-            'Filter by category, distance and date. Likely matches between lost '
+            'Filter by category, location and date. Likely matches between lost '
             'and found posts are surfaced automatically.',
         icon: Icons.manage_search_rounded,
       ),
@@ -139,14 +131,13 @@ abstract final class PortfolioData {
         title: 'Real-time chat',
         description:
             'Owners and finders coordinate the hand-off in a live chat with '
-            'typing indicators, read receipts and image messages.',
+            'typing indicators, online indicator, read receipts and image messages.',
         icon: Icons.forum_rounded,
       ),
       ProjectFeature(
         title: 'Instant notifications',
         description:
-            'Push notifications for new messages and potential matches near '
-            'you, so nothing slips through the cracks.',
+            'Push notifications for new messages, so nothing slips through the cracks.',
         icon: Icons.notifications_active_rounded,
       ),
     ],
@@ -157,14 +148,14 @@ abstract final class PortfolioData {
         body:
             'GetX controllers per feature (feed, report, chat) with bindings '
             'for lazy creation and automatic disposal. Reactive streams from '
-            'Firestore are exposed as Rx lists, so the UI is a pure function '
+            'Supabase are exposed as Rx lists, so the UI is a pure function '
             'of state.',
       ),
       TechNote(
         title: 'Backend & real-time',
         icon: Icons.cloud_sync_rounded,
         body:
-            'Firestore snapshot listeners power the feed and chat; FCM '
+            'Supabase listeners power the feed and chat; FCM '
             'delivers background notifications. Images are compressed on '
             'device before upload to Cloud Storage to keep costs and latency '
             'low.',

@@ -10,6 +10,7 @@ import '../../models/section.dart';
 import '../../utils/links.dart';
 import '../../utils/responsive.dart';
 import '../../widgets/common.dart';
+import '../../widgets/hero_chips.dart';
 import '../../widgets/phone_flight.dart';
 import '../../widgets/phone_frame.dart';
 import '../../widgets/reveal.dart';
@@ -43,7 +44,9 @@ class HeroSection extends GetView<PortfolioController> {
                     const SizedBox(width: 32),
                     const Expanded(
                       flex: 5,
-                      child: _HeroVisual(phoneWidth: 270),
+                      child: _HeroVisual(
+                        phoneWidth: HeroChips.desktopPhoneWidth,
+                      ),
                     ),
                   ],
                 )
@@ -53,7 +56,11 @@ class HeroSection extends GetView<PortfolioController> {
                     copy,
                     if (showVisual) ...[
                       const SizedBox(height: 56),
-                      const Center(child: _HeroVisual(phoneWidth: 240)),
+                      const Center(
+                        child: _HeroVisual(
+                          phoneWidth: HeroChips.tabletPhoneWidth,
+                        ),
+                      ),
                     ],
                   ],
                 ),
@@ -264,9 +271,9 @@ class _StatTile extends StatelessWidget {
 /// Floating device + orbiting chips. Depth comes from each layer drifting
 /// on the ambient ticker with a different phase and amplitude.
 ///
-/// While the phone flight is on, the phone itself is drawn by `PhoneFlight`
-/// and this only reserves its slot; the halo and chips fade out as the
-/// phone lifts off.
+/// While the phone flight is on, the phone and the chips are drawn by
+/// `PhoneFlight` (chips above the phone); this keeps the halo and reserves
+/// their slots.
 class _HeroVisual extends GetView<PortfolioController> {
   const _HeroVisual({required this.phoneWidth});
 
@@ -277,7 +284,7 @@ class _HeroVisual extends GetView<PortfolioController> {
     final motion = MotionController.to;
     final featured = controller.featured;
     final phoneHeight = phoneWidth / PhoneFrame.aspect;
-    final boxWidth = phoneWidth * 1.9;
+    final size = HeroChips.sizeFor(phoneWidth);
 
     // Built once and cached; the ticker below only moves these layers.
     final halo = RepaintBoundary(
@@ -304,29 +311,6 @@ class _HeroVisual extends GetView<PortfolioController> {
         child: AppSplashScreen(project: featured),
       ),
     );
-    const chips = [
-      RepaintBoundary(
-        child: _FloatingChip(
-          icon: Icons.forum_rounded,
-          label: 'Real-time chat',
-          color: AppColors.cyan,
-        ),
-      ),
-      RepaintBoundary(
-        child: _FloatingChip(
-          icon: Icons.shop_rounded,
-          label: 'Live on Google Play',
-          color: AppColors.live,
-        ),
-      ),
-      RepaintBoundary(
-        child: _FloatingChip(
-          icon: Icons.flutter_dash_rounded,
-          label: 'Flutter · GetX',
-          color: AppColors.violet,
-        ),
-      ),
-    ];
 
     return Obx(() {
       final flying = PhoneFlight.enabledFor(context);
@@ -337,61 +321,39 @@ class _HeroVisual extends GetView<PortfolioController> {
         duration: const Duration(milliseconds: 1200),
         scaleFrom: 0.88,
         offset: const Offset(40, 20),
-        child: SizedBox(
-          width: boxWidth,
-          height: phoneHeight + 60,
+        child: SizedBox.fromSize(
+          size: size,
           child: AnimatedBuilder(
             animation: flying
                 ? Listenable.merge([motion.ambient, scroll])
                 : motion.ambient,
             builder: (context, _) {
               final t = motion.ambient.value * 2 * math.pi;
-              double float(double phase, double amp) =>
-                  math.sin(t + phase) * amp;
-
               final stack = Stack(
                 clipBehavior: Clip.none,
                 alignment: Alignment.center,
                 children: [
                   Transform.rotate(angle: t, child: halo),
-                  if (!flying)
+                  if (!flying) ...[
                     Transform.translate(
-                      offset: Offset(0, float(0, 10)),
+                      offset: Offset(0, math.sin(t) * 10),
                       child: Transform(
                         alignment: Alignment.center,
                         transform: Matrix4.identity()
                           ..setEntry(3, 2, 0.001)
-                          ..rotateY(-0.18 + float(1, 0.04))
+                          ..rotateY(-0.18 + math.sin(t + 1) * 0.04)
                           ..rotateX(0.06),
                         child: phone,
                       ),
                     ),
-                  Positioned(
-                    left: 0,
-                    top: phoneHeight * 0.18 + float(2, 14),
-                    child: chips[0],
-                  ),
-                  Positioned(
-                    right: 0,
-                    top: phoneHeight * 0.42 + float(3.5, 12),
-                    child: chips[1],
-                  ),
-                  Positioned(
-                    left: phoneWidth * 0.12,
-                    bottom: phoneHeight * 0.06 + float(5, 10),
-                    child: chips[2],
-                  ),
+                    Positioned.fill(
+                      child: HeroChipsLayer(phoneWidth: phoneWidth, t: t),
+                    ),
+                  ],
                 ],
               );
-              if (!flying ||
-                  !scroll.hasClients ||
-                  !scroll.position.hasViewportDimension) {
-                return stack;
-              }
-
-              final vh = scroll.position.viewportDimension;
-              final fade = (1 - scroll.offset / (vh * 0.3)).clamp(0.0, 1.0);
-              return Opacity(opacity: fade, child: stack);
+              if (!flying) return stack;
+              return Opacity(opacity: HeroChips.fadeFor(scroll), child: stack);
             },
           ),
         ),
@@ -402,6 +364,7 @@ class _HeroVisual extends GetView<PortfolioController> {
         alignment: Alignment.center,
         children: [
           composition,
+          SizedBox.fromSize(key: controller.heroChipsKey, size: size),
           SizedBox(
             key: controller.heroPhoneKey,
             width: phoneWidth,
@@ -410,51 +373,5 @@ class _HeroVisual extends GetView<PortfolioController> {
         ],
       );
     });
-  }
-}
-
-class _FloatingChip extends StatelessWidget {
-  const _FloatingChip({
-    required this.icon,
-    required this.label,
-    required this.color,
-  });
-
-  final IconData icon;
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: BoxDecoration(
-        color: AppColors.surfaceRaised.withValues(alpha: 0.92),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: color.withValues(alpha: 0.35)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
-            blurRadius: 24,
-            offset: const Offset(0, 12),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 16, color: color),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }

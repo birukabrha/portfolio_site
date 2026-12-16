@@ -36,6 +36,9 @@ class PortfolioController extends GetxController {
   final heroPhoneKey = GlobalKey(debugLabel: 'hero-phone');
   final featuredPhoneKey = GlobalKey(debugLabel: 'featured-phone');
 
+  /// Where the hero's floating chips sit (painted above the flying phone).
+  final heroChipsKey = GlobalKey(debugLabel: 'hero-chips');
+
   /// True once the page has scrolled past the top — nav bar gets a backdrop.
   final isScrolled = false.obs;
 
