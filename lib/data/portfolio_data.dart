@@ -99,7 +99,7 @@ abstract final class PortfolioData {
         'matching surfaces likely candidates so owners and finders connect in '
         'minutes instead of days.',
     status: ProjectStatus.live,
-    year: '2025',
+    year: '2026',
     platforms: ['Android', 'iOS-ready'],
     techStack: ['Flutter', 'GetX', 'Supabase Auth', 'Supabase Storage'],
     icon: Icons.travel_explore_rounded,
@@ -176,37 +176,37 @@ abstract final class PortfolioData {
   static const projects = <Project>[
     foundThis,
     Project(
-      id: 'pulse-chat',
-      title: 'Pulse Chat',
-      tagline: 'WebSocket chat with presence & typing indicators.',
+      id: 'adera-pay',
+      title: 'Adera Pay',
+      tagline: 'Secure escrow payment platform',
       summary:
-          'An experimental real-time messenger built on raw WebSockets to '
-          'explore presence, delivery guarantees and reconnection strategies '
-          'without a BaaS.',
+          'An experimental payment platform with a secure escrow engine '
+          'and delivery feature with driver assignments '
+          'to help build trust between online merchants and customers ',
       status: ProjectStatus.github,
-      year: '2025',
-      platforms: ['Android', 'iOS', 'Web'],
-      techStack: ['Flutter', 'GetX', 'WebSockets', 'Dart Frog', 'Hive'],
+      year: '2026',
+      platforms: ['Android', 'Web'],
+      techStack: ['Flutter', 'GetX', 'Supabase', 'Hive'],
       icon: Icons.bolt_rounded,
       accent: AppColors.cyan,
-      githubUrl: 'https://github.com/your-username/pulse-chat', // TODO
+      githubUrl: 'https://github.com/birukabrha/adera_pay',
       features: [
         ProjectFeature(
-          title: 'Presence & typing',
+          title: 'Item creation',
           description:
-              'Live online status and typing indicators with debounced events.',
+              'Merchants can create unique payment links to allow customers to easily pay for the items.',
           icon: Icons.circle_notifications_rounded,
         ),
         ProjectFeature(
-          title: 'Resilient reconnect',
+          title: 'Offline-first approach',
           description:
-              'Exponential back-off with message replay after reconnection.',
+              'Offline first approach to allow drivers to navigate and deliver items while offline or while using weak internet.',
           icon: Icons.sync_problem_rounded,
         ),
         ProjectFeature(
-          title: 'Offline outbox',
+          title: 'Instant payout',
           description:
-              'Messages queue locally in Hive and flush when back online.',
+              'Instant split payment to merchant and driver upon successful item delivery and confirmation.',
           icon: Icons.outbox_rounded,
         ),
       ],
@@ -220,8 +220,8 @@ abstract final class PortfolioData {
         TechNote(
           title: 'Problem solved',
           body:
-              'Guaranteed ordering with client-side sequence numbers and '
-              'idempotent server acknowledgements.',
+              'Build trust in the online marketplace '
+              'allowing customers and merchants to interact without worry.',
         ),
       ],
     ),
@@ -233,17 +233,17 @@ abstract final class PortfolioData {
           'A personal finance app focused on fast entry and beautiful, '
           'animated insights. Everything works offline; sync is optional.',
       status: ProjectStatus.github,
-      year: '2024',
-      platforms: ['Android', 'iOS', 'Desktop'],
-      techStack: ['Flutter', 'Riverpod', 'Drift (SQLite)', 'CustomPainter'],
+      year: '2026',
+      platforms: ['Android', 'iOS-ready'],
+      techStack: ['Flutter', 'Bloc', 'Drift (SQLite)', 'CustomPainter'],
       icon: Icons.pie_chart_rounded,
       accent: AppColors.violet,
-      githubUrl: 'https://github.com/your-username/ledgerly', // TODO
+      githubUrl: 'https://github.com/birukabrha/ledgerly',
       features: [
         ProjectFeature(
-          title: 'Two-tap entry',
+          title: 'Real-time message parse',
           description:
-              'Smart defaults and recent categories make logging instant.',
+              'Parsing whitelisted SMS to fetch transactions make logging instant.',
           icon: Icons.touch_app_rounded,
         ),
         ProjectFeature(
@@ -274,34 +274,34 @@ abstract final class PortfolioData {
       ],
     ),
     Project(
-      id: 'canvas-sync',
-      title: 'Canvas Sync',
-      tagline: 'Collaborative whiteboard with live cursors.',
+      id: 'app-clones',
+      title: 'App Clones',
+      tagline: 'Sharpen UI Implementation.',
       summary:
-          'A multiplayer drawing canvas exploring conflict-free shared state '
-          '(CRDTs), live cursors and smooth stroke rendering on web and mobile.',
+          'UI clones of multiple mobile applications '
+          'to help sharpen my UI/UX understanding and implementation for cross-platform compatiability.',
       status: ProjectStatus.github,
-      year: '2025',
-      platforms: ['Web', 'Android', 'iOS'],
-      techStack: ['Flutter', 'Supabase Realtime', 'CRDT', 'CustomPainter'],
-      icon: Icons.gesture_rounded,
+      year: '2024-2025',
+      platforms: ['Android', 'iOS'],
+      techStack: ['Flutter', 'GetX'],
+      icon: Icons.pie_chart_rounded,
       accent: AppColors.coral,
       githubUrl: 'https://github.com/your-username/canvas-sync', // TODO
       features: [
         ProjectFeature(
-          title: 'Live cursors',
-          description: 'See collaborators move and draw in real time.',
+          title: 'BeU Clone',
+          description: 'BeU food delivery application UI Clone.',
           icon: Icons.ads_click_rounded,
         ),
         ProjectFeature(
-          title: 'Smooth strokes',
-          description: 'Catmull-Rom smoothing and pressure-aware stroke width.',
+          title: 'LinkedIn Clone',
+          description: 'Linkedin UI clone, fully functional pages.',
           icon: Icons.brush_rounded,
         ),
         ProjectFeature(
-          title: 'Undo that syncs',
+          title: 'Netflix Clone',
           description:
-              'Per-user undo history on top of a shared CRDT document.',
+              'Netflix UI clone with animations and navigations fully functional.',
           icon: Icons.undo_rounded,
         ),
       ],
@@ -312,100 +312,9 @@ abstract final class PortfolioData {
               'Operations broadcast through Supabase channels and merged with a LWW-register CRDT.',
         ),
         TechNote(
-          title: 'Problem solved',
+          title: 'State Management',
           body:
-              'Batched cursor updates at 30Hz with interpolation to keep bandwidth low.',
-        ),
-      ],
-    ),
-    Project(
-      id: 'focus-flow',
-      title: 'Focus Flow',
-      tagline: 'A tiny, delightful focus timer.',
-      summary:
-          'A small utility done right: Pomodoro sessions, ambient sounds and a '
-          'satisfying radial timer — proof that small apps deserve craft too.',
-      status: ProjectStatus.github,
-      year: '2024',
-      platforms: ['Android', 'macOS', 'Web'],
-      techStack: ['Flutter', 'GetX', 'just_audio', 'Shared Preferences'],
-      icon: Icons.timer_rounded,
-      accent: AppColors.unreleased,
-      githubUrl: 'https://github.com/your-username/focus-flow', // TODO
-      features: [
-        ProjectFeature(
-          title: 'Radial timer',
-          description: 'Spring-animated progress ring with haptic milestones.',
-          icon: Icons.donut_large_rounded,
-        ),
-        ProjectFeature(
-          title: 'Ambient sounds',
-          description: 'Mixable rain, café and white-noise loops.',
-          icon: Icons.graphic_eq_rounded,
-        ),
-        ProjectFeature(
-          title: 'Streaks',
-          description: 'Daily streaks and weekly summaries to stay motivated.',
-          icon: Icons.local_fire_department_rounded,
-        ),
-      ],
-      notes: [
-        TechNote(
-          title: 'Architecture',
-          body:
-              'A single GetxService owns the timer so it survives navigation.',
-        ),
-        TechNote(
-          title: 'Problem solved',
-          body:
-              'Drift-free timing based on wall-clock deltas instead of tick counting.',
-        ),
-      ],
-    ),
-    Project(
-      id: 'pub-radar',
-      title: 'Pub Radar',
-      tagline: 'Dependency health dashboard for Flutter repos.',
-      summary:
-          'A developer tool that scans pubspec files, checks pub.dev scores and '
-          'flags outdated or discontinued packages across multiple projects.',
-      status: ProjectStatus.github,
-      year: '2025',
-      platforms: ['Web', 'Desktop'],
-      techStack: ['Flutter Web', 'GetX', 'pub.dev API', 'GitHub API'],
-      icon: Icons.radar_rounded,
-      accent: AppColors.live,
-      githubUrl: 'https://github.com/your-username/pub-radar', // TODO
-      features: [
-        ProjectFeature(
-          title: 'Multi-repo scan',
-          description:
-              'Point it at GitHub repos and get one consolidated report.',
-          icon: Icons.folder_copy_rounded,
-        ),
-        ProjectFeature(
-          title: 'Health scores',
-          description:
-              'Pub points, popularity and null-safety status at a glance.',
-          icon: Icons.health_and_safety_rounded,
-        ),
-        ProjectFeature(
-          title: 'Upgrade hints',
-          description:
-              'Highlights breaking major upgrades with changelog links.',
-          icon: Icons.upgrade_rounded,
-        ),
-      ],
-      notes: [
-        TechNote(
-          title: 'Architecture',
-          body:
-              'Isolate-based parsing keeps the UI responsive on large monorepos.',
-        ),
-        TechNote(
-          title: 'Problem solved',
-          body:
-              'Rate-limit aware request queue with caching to respect API quotas.',
+              'GetX for simple state management, especially for BeU which has cart and checkout features',
         ),
       ],
     ),
