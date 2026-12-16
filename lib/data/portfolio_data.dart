@@ -273,6 +273,38 @@ abstract final class PortfolioData {
         ),
       ],
     ),
+
+    Project(
+      id: 'bulk-sms',
+      title: 'Bulk SMS Sender',
+      tagline: 'Allows to send bulk SMS.',
+      summary:
+          'Bulk SMS feature with csv/excel upload support '
+          'and automatic failed message retry functionality.',
+      status: ProjectStatus.github,
+      year: '2023',
+      platforms: ['Desktop'],
+      techStack: ['Flutter', 'GetX'],
+      icon: Icons.sms_outlined,
+      accent: AppColors.live,
+      githubUrl: 'https://github.com/birukabrha/bulk_sms',
+      features: [
+        ProjectFeature(
+          title: 'Bulk SMS',
+          description:
+              'CSV, Excel file upload and bulk SMS sending for promotional purposes.',
+          icon: Icons.ads_click_rounded,
+        ),
+      ],
+      notes: [
+        TechNote(
+          title: 'Architecture',
+          body:
+              'File upload, automatic retry on failed messages, detailed report.',
+        ),
+        TechNote(title: 'State Management', body: 'GetX'),
+      ],
+    ),
     Project(
       id: 'app-clones',
       title: 'App Clones',
@@ -284,7 +316,7 @@ abstract final class PortfolioData {
       year: '2024-2025',
       platforms: ['Android', 'iOS'],
       techStack: ['Flutter', 'GetX'],
-      icon: Icons.pie_chart_rounded,
+      icon: Icons.display_settings,
       accent: AppColors.coral,
       githubUrl: 'https://github.com/your-username/canvas-sync', // TODO
       features: [
