@@ -226,16 +226,16 @@ abstract final class PortfolioData {
       ],
     ),
     Project(
-      id: 'ledgerly',
-      title: 'Ledgerly',
+      id: 'mezgeb',
+      title: 'Mezgeb',
       tagline: 'Offline-first expense tracker with buttery charts.',
       summary:
           'A personal finance app focused on fast entry and beautiful, '
-          'animated insights. Everything works offline; sync is optional.',
+          'animated insights. Everything works offline and your data stays on your phone.',
       status: ProjectStatus.github,
       year: '2026',
       platforms: ['Android', 'iOS-ready'],
-      techStack: ['Flutter', 'Bloc', 'Drift (SQLite)', 'CustomPainter'],
+      techStack: ['Flutter', 'GetX', 'Drift (SQLite)', 'CustomPainter'],
       icon: Icons.pie_chart_rounded,
       accent: AppColors.violet,
       githubUrl: 'https://github.com/birukabrha/ledgerly',
@@ -262,8 +262,7 @@ abstract final class PortfolioData {
       notes: [
         TechNote(
           title: 'Architecture',
-          body:
-              'Drift DAOs behind repositories, reactive queries piped into providers.',
+          body: 'Prioritize data privacy by keeping SMS parsing on device.',
         ),
         TechNote(
           title: 'Problem solved',
