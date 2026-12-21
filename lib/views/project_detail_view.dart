@@ -8,6 +8,7 @@ import '../utils/links.dart';
 import '../utils/responsive.dart';
 import '../widgets/common.dart';
 import '../widgets/hover.dart';
+import '../widgets/laptop_frame.dart';
 import '../widgets/media_slot.dart';
 import '../widgets/phone_frame.dart';
 import '../widgets/reveal.dart';
@@ -25,24 +26,31 @@ class ProjectDetailView extends GetView<PortfolioController> {
     final desktop = context.isDesktopLayout;
     final mobile = context.isMobileLayout;
 
+    final isLaptop = project.deviceFrame == DeviceFrame.laptop;
     final media = Hero(
       tag: project.heroMediaTag,
-      child: mobile
-          ? ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 300),
-              child: AspectRatio(
-                aspectRatio: PhoneFrame.aspect,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(28),
-                  child: _media(project),
-                ),
-              ),
-            )
-          : PhoneFrame(
-              width: desktop ? 320 : 280,
+      child: isLaptop
+          ? LaptopFrame(
+              width: desktop ? 460 : (mobile ? 340 : 420),
               glowColor: project.accent,
               child: _media(project),
-            ),
+            )
+          : mobile
+              ? ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 300),
+                  child: AspectRatio(
+                    aspectRatio: PhoneFrame.aspect,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(28),
+                      child: _media(project),
+                    ),
+                  ),
+                )
+              : PhoneFrame(
+                  width: desktop ? 320 : 280,
+                  glowColor: project.accent,
+                  child: _media(project),
+                ),
     );
 
     return Scaffold(

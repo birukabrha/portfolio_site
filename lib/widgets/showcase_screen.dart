@@ -139,6 +139,9 @@ class ShowcaseScreen extends GetView<PortfolioController> {
   @override
   Widget build(BuildContext context) {
     if (project.media.hasMedia) {
+      debugPrint(
+        'Project Name: ${project.title} and Project has media = ${project.media.poster}',
+      );
       return MediaSlot(
         media: project.media,
         accent: project.accent,
@@ -147,7 +150,9 @@ class ShowcaseScreen extends GetView<PortfolioController> {
         logoAsset: project.logoAsset,
       );
     }
-
+    debugPrint(
+      'Project Name: ${project.title} and Project has media = ${project.heroMediaTag}',
+    );
     final motion = MotionController.to;
     return Obx(() {
       final stage = controller.showcaseStage.value;

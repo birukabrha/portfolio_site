@@ -14,6 +14,13 @@ import '../models/project.dart';
 ///   • screen-recording URLs or asset paths (see [ProjectMedia])
 /// ─────────────────────────────────────────────────────────────────────────
 abstract final class PortfolioData {
+  /// Base URL for screen recordings & posters hosted on GitHub.
+  ///
+  /// Keep videos on a dedicated `media` branch (or separate repo) rather than
+  /// `main/assets/media/` so they aren't bundled into the Flutter Web build.
+  static const _githubMediaBase =
+      'https://raw.githubusercontent.com/birukabrha/portfolio_assets/master';
+
   static const profile = Profile(
     name: 'Biruk Abrha',
     role: 'Cross-platform Flutter Developer',
@@ -108,10 +115,10 @@ abstract final class PortfolioData {
     playStoreUrl:
         'https://play.google.com/store/apps/details?id=com.biruk.foundthis&hl=en',
     githubUrl: null, // TODO: add if the repo is public
-    // TODO: point to your screen recording, e.g.
-    //   ProjectMedia.video('assets/media/found_this_demo.mp4')
-    //   ProjectMedia.video('https://your-cdn.com/found_this_demo.mp4')
-    media: ProjectMedia.none(),
+    media: ProjectMedia.video(
+      '$_githubMediaBase/screen-20261221-104324~2.mp4',
+      poster: '$_githubMediaBase/Screenshot_20261221-104956.png',
+    ),
     features: [
       ProjectFeature(
         title: 'Report in seconds',
@@ -189,7 +196,13 @@ abstract final class PortfolioData {
       techStack: ['Flutter', 'GetX', 'Supabase', 'Hive'],
       icon: Icons.bolt_rounded,
       accent: AppColors.cyan,
+      deviceFrame: DeviceFrame.laptop,
       githubUrl: 'https://github.com/birukabrha/adera_pay',
+      media: ProjectMedia.video(
+        '$_githubMediaBase/adera_pay.mp4',
+        poster: '$_githubMediaBase/adera_pay_poster.png',
+        aspectRatio: 16 / 10,
+      ),
       features: [
         ProjectFeature(
           title: 'Item creation',
@@ -239,6 +252,10 @@ abstract final class PortfolioData {
       icon: Icons.pie_chart_rounded,
       accent: AppColors.violet,
       githubUrl: 'https://github.com/birukabrha/ledgerly',
+      media: ProjectMedia.video(
+        '$_githubMediaBase/mezgeb.mp4',
+        poster: '$_githubMediaBase/mezgeb_poster.png',
+      ),
       features: [
         ProjectFeature(
           title: 'Real-time message parse',
@@ -287,6 +304,10 @@ abstract final class PortfolioData {
       icon: Icons.sms_outlined,
       accent: AppColors.live,
       githubUrl: 'https://github.com/birukabrha/bulk_sms',
+      media: ProjectMedia.video(
+        '$_githubMediaBase/bulk_sms.mp4',
+        poster: '$_githubMediaBase/bulk_sms_poster.png',
+      ),
       features: [
         ProjectFeature(
           title: 'Bulk SMS',
@@ -318,6 +339,10 @@ abstract final class PortfolioData {
       icon: Icons.display_settings,
       accent: AppColors.coral,
       githubUrl: 'https://github.com/your-username/canvas-sync', // TODO
+      media: ProjectMedia.video(
+        '$_githubMediaBase/app_clones.mp4',
+        poster: '$_githubMediaBase/app_clones_poster.png',
+      ),
       features: [
         ProjectFeature(
           title: 'BeU Clone',

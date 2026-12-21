@@ -10,6 +10,7 @@ import '../../utils/responsive.dart';
 import '../../widgets/animated_filter_tabs.dart';
 import '../../widgets/common.dart';
 import '../../widgets/hover.dart';
+import '../../widgets/laptop_frame.dart';
 import '../../widgets/media_slot.dart';
 import '../../widgets/reveal.dart';
 
@@ -365,43 +366,60 @@ class _CardMedia extends StatelessWidget {
               ),
             ),
           ),
-          AnimatedPositioned(
-            duration: motion.dur(450),
-            curve: Curves.easeOutBack,
-            left: 0,
-            right: 0,
-            // Only the top of the phone peeks out; it rises on hover.
-            bottom: hovered && !motion.reduceMotion.value ? -120 : -150,
-            child: Center(
-              child: Hero(
-                tag: project.heroMediaTag,
-                child: Container(
-                  width: 150,
-                  height: 300,
-                  decoration: BoxDecoration(
-                    color: AppColors.background,
-                    borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: AppColors.border, width: 4),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Colors.black54,
-                        blurRadius: 24,
-                        offset: Offset(0, -4),
-                      ),
-                    ],
-                  ),
-                  clipBehavior: Clip.antiAlias,
-                  child: MediaSlot(
-                    media: project.media,
-                    accent: project.accent,
-                    icon: project.icon,
-                    title: project.title,
-                    logoAsset: project.logoAsset,
-                    preview: true,
+          Builder(
+            builder: (context) {
+              final isLaptop = project.deviceFrame == DeviceFrame.laptop;
+              final mediaSlot = MediaSlot(
+                media: project.media,
+                accent: project.accent,
+                icon: project.icon,
+                title: project.title,
+                logoAsset: project.logoAsset,
+                preview: true,
+              );
+              final rise = hovered && !motion.reduceMotion.value;
+              return AnimatedPositioned(
+                duration: motion.dur(450),
+                curve: Curves.easeOutBack,
+                left: 0,
+                right: 0,
+                // Only the top of the phone peeks out; laptops sit near the
+                // bottom edge. Both rise on hover.
+                bottom: isLaptop ? (rise ? 6 : -10) : (rise ? -120 : -150),
+                child: Center(
+                  child: Hero(
+                    tag: project.heroMediaTag,
+                    child: isLaptop
+                        ? LaptopFrame(
+                            width: 248,
+                            glowColor: project.accent,
+                            child: mediaSlot,
+                          )
+                        : Container(
+                            width: 150,
+                            height: 300,
+                            decoration: BoxDecoration(
+                              color: AppColors.background,
+                              borderRadius: BorderRadius.circular(24),
+                              border: Border.all(
+                                color: AppColors.border,
+                                width: 4,
+                              ),
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Colors.black54,
+                                  blurRadius: 24,
+                                  offset: Offset(0, -4),
+                                ),
+                              ],
+                            ),
+                            clipBehavior: Clip.antiAlias,
+                            child: mediaSlot,
+                          ),
                   ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
           Positioned(
             left: 16,

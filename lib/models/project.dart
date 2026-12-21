@@ -30,6 +30,9 @@ enum ProjectFilter {
 
 enum MediaType { video, image, none }
 
+/// Physical device bezel used to frame a project's media.
+enum DeviceFrame { phone, laptop }
+
 /// A screen recording / screenshot slot.
 ///
 /// [url] can be:
@@ -93,6 +96,7 @@ class Project {
     required this.icon,
     required this.accent,
     this.media = const ProjectMedia.none(),
+    this.deviceFrame = DeviceFrame.phone,
     this.githubUrl,
     this.playStoreUrl,
     this.year,
@@ -112,6 +116,7 @@ class Project {
   final IconData icon;
   final Color accent;
   final ProjectMedia media;
+  final DeviceFrame deviceFrame;
   final String? githubUrl;
   final String? playStoreUrl;
   final String? year;
