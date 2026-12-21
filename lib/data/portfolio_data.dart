@@ -199,8 +199,8 @@ abstract final class PortfolioData {
       deviceFrame: DeviceFrame.laptop,
       githubUrl: 'https://github.com/birukabrha/adera_pay',
       media: ProjectMedia.video(
-        '$_githubMediaBase/adera_pay.mp4',
-        poster: '$_githubMediaBase/adera_pay_poster.png',
+        '$_githubMediaBase/Video Project.mp4',
+        poster: '$_githubMediaBase/Screenshot 2026-12-21 162954.png',
         aspectRatio: 16 / 10,
       ),
       features: [
