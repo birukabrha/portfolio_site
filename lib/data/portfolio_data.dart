@@ -240,7 +240,7 @@ abstract final class PortfolioData {
     ),
     Project(
       id: 'mezgeb',
-      title: 'Mezgeb',
+      title: 'Mezgebe',
       tagline: 'Offline-first expense tracker with buttery charts.',
       summary:
           'A personal finance app focused on fast entry and beautiful, '
@@ -253,8 +253,8 @@ abstract final class PortfolioData {
       accent: AppColors.violet,
       githubUrl: 'https://github.com/birukabrha/ledgerly',
       media: ProjectMedia.video(
-        '$_githubMediaBase/mezgeb.mp4',
-        poster: '$_githubMediaBase/mezgeb_poster.png',
+        '$_githubMediaBase/mezgebe_vid.mp4',
+        poster: '$_githubMediaBase/mezgebe.jpg',
       ),
       features: [
         ProjectFeature(
@@ -289,7 +289,46 @@ abstract final class PortfolioData {
         ),
       ],
     ),
-
+    Project(
+      id: 'taxi-rush',
+      title: 'Taxi Rush',
+      tagline: 'Experience the taxi rush life of addis from your phone.',
+      summary:
+          'An interactive tiktok live game which viewers can interact  '
+          'by liking, commenting, and gifting.',
+      status: ProjectStatus.github,
+      year: '2026',
+      platforms: ['Web'],
+      techStack: ['JS'],
+      icon: Icons.gamepad,
+      accent: Color.fromARGB(255, 15, 119, 142),
+      githubUrl: 'https://github.com/birukabrha/taxi_rush',
+      media: ProjectMedia.video(
+        '$_githubMediaBase/bulk_sms.mp4',
+        poster: '$_githubMediaBase/bulk_sms_poster.png',
+      ),
+      features: [
+        ProjectFeature(
+          title: 'Interactive Gameplay',
+          description:
+              'Likes, Comments and Gifting allow users to interact with the visuals.',
+          icon: Icons.card_giftcard,
+        ),
+        ProjectFeature(
+          title: 'Leaderboard',
+          description:
+              'Separate leaderboard for gifters as well as viewrs that engage without gifting for better retention',
+          icon: Icons.leaderboard,
+        ),
+      ],
+      notes: [
+        TechNote(
+          title: 'Architecture',
+          body: 'Tiktok activities are livestreamed and incroporated',
+        ),
+        TechNote(title: 'State Management', body: ''),
+      ],
+    ),
     Project(
       id: 'bulk-sms',
       title: 'Bulk SMS Sender',
