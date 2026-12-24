@@ -183,6 +183,58 @@ abstract final class PortfolioData {
   static const projects = <Project>[
     foundThis,
     Project(
+      id: 'mezgeb',
+      title: 'Mezgebe',
+      tagline: 'Offline-first expense tracker with buttery charts.',
+      summary:
+          'A personal finance app focused on fast entry and beautiful, '
+          'animated insights. Everything works offline and your data stays on your phone.',
+      status: ProjectStatus.live,
+      year: '2026',
+      platforms: ['Android', 'iOS-ready'],
+      techStack: ['Flutter', 'GetX', 'Drift (SQLite)', 'CustomPainter'],
+      icon: Icons.pie_chart_rounded,
+      accent: AppColors.violet,
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.biruk.mezgebe', // TODO: replace with real Play Store URL
+      media: ProjectMedia.video(
+        '$_githubMediaBase/mezgebe_vid.mp4',
+        poster: '$_githubMediaBase/mezgebe.jpg',
+      ),
+      features: [
+        ProjectFeature(
+          title: 'Real-time message parse',
+          description:
+              'Parsing whitelisted SMS to fetch transactions make logging instant.',
+          icon: Icons.touch_app_rounded,
+        ),
+        ProjectFeature(
+          title: 'Animated insights',
+          description:
+              'Hand-rolled CustomPainter charts with implicit transitions.',
+          icon: Icons.insights_rounded,
+        ),
+        ProjectFeature(
+          title: 'Budgets & alerts',
+          description:
+              'Monthly budgets per category with gentle overspend nudges.',
+          icon: Icons.savings_rounded,
+        ),
+      ],
+      notes: [
+        TechNote(
+          title: 'Architecture',
+          body: 'Prioritize data privacy by keeping SMS parsing on device.',
+        ),
+        TechNote(
+          title: 'Problem solved',
+          body:
+              'Chart animations stay at 60fps by caching paths and only '
+              're-tessellating on data changes.',
+        ),
+      ],
+    ),
+    Project(
       id: 'adera-pay',
       title: 'Adera Pay',
       tagline: 'Secure escrow payment platform',
@@ -235,57 +287,6 @@ abstract final class PortfolioData {
           body:
               'Build trust in the online marketplace '
               'allowing customers and merchants to interact without worry.',
-        ),
-      ],
-    ),
-    Project(
-      id: 'mezgeb',
-      title: 'Mezgebe',
-      tagline: 'Offline-first expense tracker with buttery charts.',
-      summary:
-          'A personal finance app focused on fast entry and beautiful, '
-          'animated insights. Everything works offline and your data stays on your phone.',
-      status: ProjectStatus.github,
-      year: '2026',
-      platforms: ['Android', 'iOS-ready'],
-      techStack: ['Flutter', 'GetX', 'Drift (SQLite)', 'CustomPainter'],
-      icon: Icons.pie_chart_rounded,
-      accent: AppColors.violet,
-      githubUrl: 'https://github.com/birukabrha/ledgerly',
-      media: ProjectMedia.video(
-        '$_githubMediaBase/mezgebe_vid.mp4',
-        poster: '$_githubMediaBase/mezgebe.jpg',
-      ),
-      features: [
-        ProjectFeature(
-          title: 'Real-time message parse',
-          description:
-              'Parsing whitelisted SMS to fetch transactions make logging instant.',
-          icon: Icons.touch_app_rounded,
-        ),
-        ProjectFeature(
-          title: 'Animated insights',
-          description:
-              'Hand-rolled CustomPainter charts with implicit transitions.',
-          icon: Icons.insights_rounded,
-        ),
-        ProjectFeature(
-          title: 'Budgets & alerts',
-          description:
-              'Monthly budgets per category with gentle overspend nudges.',
-          icon: Icons.savings_rounded,
-        ),
-      ],
-      notes: [
-        TechNote(
-          title: 'Architecture',
-          body: 'Prioritize data privacy by keeping SMS parsing on device.',
-        ),
-        TechNote(
-          title: 'Problem solved',
-          body:
-              'Chart animations stay at 60fps by caching paths and only '
-              're-tessellating on data changes.',
         ),
       ],
     ),

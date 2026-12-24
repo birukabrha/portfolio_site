@@ -21,7 +21,7 @@ class MediaSlot extends StatelessWidget {
     this.subtitle,
     this.logoAsset,
     this.preview = false,
-    this.fit = BoxFit.cover,
+    this.fit = BoxFit.contain,
   });
 
   final ProjectMedia media;
